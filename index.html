@@ -522,13 +522,26 @@
             ornament.className = 'ornament-container';
             ornament.style.pointerEvents = 'all';
 
-            // Ağaç Üzerinde Rastgele Konumlandırma
-            const treeHeight = 350;
-            // Yıldızın altından (50px) kütüğe kadar rastgele Y
-            const posY = Math.random() * treeHeight + 50; 
-            // Aşağı indikçe genişleyen X alanı (Üçgen mantığı)
-            const maxSpreadAtY = (posY / treeHeight) * 130; 
-            const posX = (Math.random() * maxSpreadAtY * 2) - maxSpreadAtY;
+            // --- DÜZELTME BURADA ---
+            // Ağacın kapsayıcı içindeki görsel sınırlarını belirledik.
+            // Container yüksekliği 480px. Ağaç görseli aşağıda olduğu için:
+            
+            const treeTopOffset = 170; // Ağacın tepesinin başladığı piksel (Yukarıdan)
+            const treeBottomLimit = 420; // Ağacın en alt yaprağının bittiği yer
+            
+            // Bu aralıkta rastgele bir Y konumu seç
+            const posY = treeTopOffset + Math.random() * (treeBottomLimit - treeTopOffset);
+            
+            // Üçgen Mantığı (Piramit Hesabı):
+            // Süs ne kadar aşağıdaysa, sağa/sola o kadar geniş yayılabilir.
+            // 0 (tepe) ile 1 (taban) arasında bir oran buluyoruz.
+            const heightRatio = (posY - treeTopOffset) / (treeBottomLimit - treeTopOffset);
+            
+            // Tepede max genişlik 20px, en altta 140px olsun
+            const maxSpreadX = 20 + (heightRatio * 120); 
+            
+            // Hesaplanan genişliğe göre rastgele X konumu
+            const posX = (Math.random() * maxSpreadX * 2) - maxSpreadX;
 
             ornament.style.top = `${posY}px`;
             ornament.style.left = `calc(50% + ${posX}px)`;
@@ -538,7 +551,7 @@
 
             const glass = document.createElement('div');
             glass.className = 'ornament-glass';
-            glass.innerText = msg.emoji || '🎁'; // İkon yerine Emoji
+            glass.innerText = msg.emoji || '🎁'; 
             
             ornament.appendChild(glass);
             container.appendChild(ornament);
@@ -598,4 +611,5 @@
         };
     </script>
 </body>
+
 </html>
